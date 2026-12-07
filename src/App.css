@@ -1,0 +1,202 @@
+:root {
+  --navy: #0f2350;
+  --gold: #e8b437;
+  --bg: #f3f5fa;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  background: var(--bg);
+  color: var(--navy);
+  font-family: "Noto Sans", system-ui, sans-serif;
+}
+
+.app-shell {
+  min-height: 100vh;
+  padding: 32px 24px 64px;
+}
+
+.app-header {
+  max-width: 1100px;
+  margin: 0 auto 32px;
+  text-align: center;
+}
+
+.app-header h1 {
+  margin: 0 0 8px;
+  font-size: 32px;
+  font-weight: 700;
+  color: var(--navy);
+}
+
+.app-header p {
+  margin: 0;
+  color: #5a6b8c;
+  font-size: 16px;
+}
+
+.app-layout {
+  max-width: 1100px;
+  margin: 0 auto;
+  display: flex;
+  gap: 32px;
+  align-items: flex-start;
+}
+
+.form-column {
+  width: 380px;
+  flex-shrink: 0;
+}
+
+.preview-column {
+  flex: 1;
+  min-width: 0;
+  position: sticky;
+  top: 32px;
+}
+
+.coupon-form-card {
+  background: #ffffff;
+  border-radius: 16px;
+  padding: 28px;
+  box-shadow: 0 8px 24px rgba(15, 35, 80, 0.08);
+  display: flex;
+  flex-direction: column;
+}
+
+.field-label {
+  font-size: 14px;
+  font-weight: 700;
+  color: var(--navy);
+  margin: 16px 0 6px;
+}
+
+.field-label:first-of-type {
+  margin-top: 0;
+}
+
+.field-row {
+  display: flex;
+  gap: 12px;
+}
+
+.field-col {
+  display: flex;
+  flex-direction: column;
+}
+
+.field-col-title {
+  width: 100px;
+  flex-shrink: 0;
+}
+
+.field-col-name {
+  flex: 1;
+  min-width: 0;
+}
+
+.field-input {
+  width: 100%;
+  min-height: 44px;
+  font-size: 16px;
+  font-family: inherit;
+  padding: 0 14px;
+  border: 1.5px solid #d6dcea;
+  border-radius: 10px;
+  background: #fbfcfe;
+  color: var(--navy);
+  outline: none;
+  transition: border-color 0.15s, box-shadow 0.15s;
+}
+
+.field-input:focus {
+  border-color: var(--gold);
+  box-shadow: 0 0 0 3px rgba(232, 180, 55, 0.3);
+}
+
+select.field-input {
+  cursor: pointer;
+}
+
+.form-error {
+  margin-top: 16px;
+  padding: 10px 14px;
+  border-radius: 10px;
+  background: #fdeaea;
+  color: #b42318;
+  font-size: 14px;
+  font-weight: 600;
+}
+
+.button-row {
+  display: flex;
+  gap: 12px;
+  margin-top: 24px;
+}
+
+.btn {
+  flex: 1;
+  min-height: 48px;
+  border-radius: 10px;
+  font-size: 15px;
+  font-weight: 700;
+  cursor: pointer;
+  transition: transform 0.1s, opacity 0.15s;
+}
+
+.btn:active {
+  transform: scale(0.98);
+}
+
+.btn-primary {
+  background: var(--navy);
+  color: #ffffff;
+  border: 2px solid var(--gold);
+}
+
+.btn-primary:hover {
+  opacity: 0.92;
+}
+
+.btn-outline {
+  background: transparent;
+  color: var(--navy);
+  border: 2px solid var(--navy);
+}
+
+.btn-outline:hover {
+  background: rgba(15, 35, 80, 0.06);
+}
+
+.preview-wrap {
+  width: 100%;
+}
+
+.preview-canvas {
+  width: 100%;
+  height: auto;
+  display: block;
+  border-radius: 16px;
+  box-shadow: 0 12px 32px rgba(15, 35, 80, 0.16);
+}
+
+@media (max-width: 760px) {
+  .app-layout {
+    flex-direction: column;
+  }
+
+  .form-column {
+    width: 100%;
+    order: 2;
+  }
+
+  .preview-column {
+    width: 100%;
+    position: static;
+    order: 1;
+  }
+}
