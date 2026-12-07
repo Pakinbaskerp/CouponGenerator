@@ -8,8 +8,13 @@
   box-sizing: border-box;
 }
 
+html {
+  overflow-x: hidden;
+}
+
 body {
   margin: 0;
+  overflow-x: hidden;
   background: var(--bg);
   color: var(--navy);
   font-family: "Noto Sans", system-ui, sans-serif;
@@ -28,7 +33,7 @@ body {
 
 .app-header h1 {
   margin: 0 0 8px;
-  font-size: 32px;
+  font-size: clamp(24px, 6vw, 32px);
   font-weight: 700;
   color: var(--navy);
 }
@@ -36,7 +41,7 @@ body {
 .app-header p {
   margin: 0;
   color: #5a6b8c;
-  font-size: 16px;
+  font-size: clamp(14px, 3.6vw, 16px);
 }
 
 .app-layout {
@@ -49,6 +54,7 @@ body {
 
 .form-column {
   width: 380px;
+  max-width: 100%;
   flex-shrink: 0;
 }
 
@@ -66,6 +72,7 @@ body {
   box-shadow: 0 8px 24px rgba(15, 35, 80, 0.08);
   display: flex;
   flex-direction: column;
+  max-width: 100%;
 }
 
 .field-label {
@@ -101,6 +108,7 @@ body {
 
 .field-input {
   width: 100%;
+  min-width: 0;
   min-height: 44px;
   font-size: 16px;
   font-family: inherit;
@@ -140,11 +148,17 @@ select.field-input {
 
 .btn {
   flex: 1;
+  min-width: 0;
   min-height: 48px;
+  padding: 0 12px;
   border-radius: 10px;
+  font-family: inherit;
   font-size: 15px;
   font-weight: 700;
   cursor: pointer;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
   transition: transform 0.1s, opacity 0.15s;
 }
 
@@ -185,18 +199,98 @@ select.field-input {
 }
 
 @media (max-width: 760px) {
-  .app-layout {
+  html,
+  body {
+    height: 100%;
+    overflow: hidden;
+  }
+
+  .app-shell {
+    height: 100vh;
+    height: 100dvh;
+    padding: 16px 16px 12px;
+    display: flex;
     flex-direction: column;
+    overflow: hidden;
+  }
+
+  .app-header {
+    flex-shrink: 0;
+    margin-bottom: 12px;
+  }
+
+  .app-header h1 {
+    margin-bottom: 4px;
+  }
+
+  .app-layout {
+    flex: 1;
+    min-height: 0;
+    flex-direction: column;
+    gap: 12px;
   }
 
   .form-column {
     width: 100%;
     order: 2;
+    flex: 1;
+    min-height: 0;
+    overflow-y: auto;
+    -webkit-overflow-scrolling: touch;
+    padding: 4px 2px;
+  }
+
+  .form-column::-webkit-scrollbar {
+    width: 6px;
+  }
+
+  .form-column::-webkit-scrollbar-thumb {
+    background: rgba(15, 35, 80, 0.25);
+    border-radius: 3px;
   }
 
   .preview-column {
     width: 100%;
     position: static;
     order: 1;
+    flex-shrink: 0;
+  }
+
+  .preview-wrap {
+    display: flex;
+    justify-content: center;
+  }
+
+  .preview-canvas {
+    width: auto;
+    max-width: 100%;
+    max-height: 34vh;
+    max-height: 34dvh;
+  }
+}
+
+@media (max-width: 480px) {
+  .app-shell {
+    padding: 12px 12px 8px;
+  }
+
+  .coupon-form-card {
+    padding: 16px;
+  }
+
+  .field-row {
+    flex-direction: column;
+  }
+
+  .field-col-title {
+    width: 100%;
+  }
+
+  .button-row {
+    flex-direction: column;
+  }
+
+  .btn {
+    white-space: normal;
   }
 }
